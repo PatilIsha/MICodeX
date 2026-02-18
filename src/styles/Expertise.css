@@ -1,0 +1,240 @@
+/* Expertise Section - Snapshot Style */
+.expertise {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.expertise-section-title {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #47b2e4;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.expertise-main-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.expertise-description {
+  font-size: 1.1rem;
+  color: #6c757d;
+  max-width: 800px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 40px;
+  padding: 40px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tech-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.tech-badge:hover {
+  transform: translateY(-5px);
+}
+
+/* Up and down animation for icons */
+@keyframes floatUpDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.tech-icon-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(71, 178, 228, 0.1);
+  position: relative;
+  overflow: hidden;
+  animation: floatUpDown 3s ease-in-out infinite;
+}
+
+/* Stagger animation delays for each icon */
+.tech-badge:nth-child(1) .tech-icon-circle {
+  animation-delay: 0s;
+}
+
+.tech-badge:nth-child(2) .tech-icon-circle {
+  animation-delay: 0.25s;
+}
+
+.tech-badge:nth-child(3) .tech-icon-circle {
+  animation-delay: 0.5s;
+}
+
+.tech-badge:nth-child(4) .tech-icon-circle {
+  animation-delay: 0.75s;
+}
+
+.tech-badge:nth-child(5) .tech-icon-circle {
+  animation-delay: 1s;
+}
+
+.tech-badge:nth-child(6) .tech-icon-circle {
+  animation-delay: 1.25s;
+}
+
+.tech-badge:nth-child(7) .tech-icon-circle {
+  animation-delay: 1.5s;
+}
+
+.tech-badge:nth-child(8) .tech-icon-circle {
+  animation-delay: 1.75s;
+}
+
+.tech-badge:nth-child(9) .tech-icon-circle {
+  animation-delay: 2s;
+}
+
+.tech-badge:nth-child(10) .tech-icon-circle {
+  animation-delay: 2.25s;
+}
+
+.tech-badge:nth-child(11) .tech-icon-circle {
+  animation-delay: 2.5s;
+}
+
+.tech-badge:nth-child(12) .tech-icon-circle {
+  animation-delay: 2.75s;
+}
+
+.tech-badge:hover .tech-icon-circle {
+  box-shadow: 0 6px 20px rgba(71, 178, 228, 0.3);
+  border-color: rgba(71, 178, 228, 0.3);
+  transform: scale(1.05) translateY(-5px);
+  animation-play-state: paused;
+}
+
+.tech-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.tech-badge:hover .tech-icon {
+  transform: scale(1.1);
+}
+
+.tech-icon-fallback {
+  font-size: 3rem;
+  color: #47b2e4;
+}
+
+.tech-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  transition: color 0.3s ease;
+}
+
+.tech-badge:hover .tech-name {
+  color: #47b2e4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .expertise-main-heading {
+    font-size: 2rem;
+  }
+  
+  .expertise-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 30px;
+  }
+  
+  .tech-icon-circle {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .tech-icon {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+@media (max-width: 768px) {
+  .expertise {
+    padding: 60px 0;
+  }
+  
+  .expertise-main-heading {
+    font-size: 1.75rem;
+  }
+  
+  .expertise-description {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+  
+  .expertise-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 25px;
+    padding: 30px 20px;
+  }
+  
+  .tech-icon-circle {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .tech-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .tech-name {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .expertise-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .tech-icon-circle {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .tech-icon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .tech-name {
+    font-size: 12px;
+  }
+}

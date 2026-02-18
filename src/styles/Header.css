@@ -1,0 +1,19 @@
+/* Header: only non-conflicting rules. Nav bar colors/look are in NavbarFix.css */
+.header .navmenu a,
+.header .navmenu a:focus,
+.header .navmenu a:visited,
+.header .navmenu li a {
+  opacity: 1 !important;
+  text-decoration: none !important;
+}
+
+.header .navmenu a:hover,
+.header .navmenu .active,
+.header .navmenu a.active,
+.header .navmenu li:hover > a {
+  opacity: 1 !important;
+}
+
+.mobile-nav-toggle {
+  color: #ffffff !important;
+}
