@@ -26,3 +26,6 @@ yarn-error.log*
 .idea/
 *.swp
 *.swo
+
+# Local env (contains the Web3Forms key)
+.env

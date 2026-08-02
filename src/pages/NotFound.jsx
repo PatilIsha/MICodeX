@@ -1,25 +1,24 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
 
-const NotFound = () => {
-  return (
-    <div className="not-found-page">
-      <Header />
-      <main className="main">
-        <div className="container text-center py-5" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div>
-            <h1 style={{ fontSize: '6rem', fontWeight: 'bold', color: '#47b2e4' }}>404</h1>
-            <h2>Page Not Found</h2>
-            <p className="mb-4">The page you are looking for doesn't exist.</p>
-            <Link to="/" className="btn btn-primary">Go Back Home</Link>
-          </div>
-        </div>
-      </main>
-      <Footer />
+const NotFound = () => (
+  <section className="mx-404">
+    <div className="mx-shell">
+      <div className="mx-404-code mx-grad">404</div>
+      <h1>Page Not Found</h1>
+      <p className="mx-lead" style={{ maxWidth: '520px', margin: '0 auto 34px' }}>
+        The page you are looking for doesn't exist or has been moved.
+      </p>
+      <div className="mx-btn-row" style={{ justifyContent: 'center' }}>
+        <Link to="/" className="mx-btn mx-btn-solid">
+          <i className="bi bi-arrow-left"></i> Go Back Home
+        </Link>
+        <Link to="/contact" className="mx-btn mx-btn-glass">
+          Contact Us <i className="bi bi-arrow-right mx-arrow"></i>
+        </Link>
+      </div>
     </div>
-  )
-}
+  </section>
+)
 
 export default NotFound

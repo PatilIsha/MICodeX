@@ -1,44 +1,26 @@
 import React, { useState, useEffect } from 'react'
 
 const ScrollTop = () => {
-  const [isVisible, setIsVisible] = useState(false)
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
-    }
-
-    window.addEventListener('scroll', toggleVisibility)
-    return () => window.removeEventListener('scroll', toggleVisibility)
+    const onScroll = () => setVisible(window.scrollY > 400)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    })
-  }
+  if (!visible) return null
 
   return (
-    <>
-      {isVisible && (
-        <a
-          href="#"
-          id="scroll-top"
-          className="scroll-top d-flex align-items-center justify-content-center"
-          onClick={(e) => {
-            e.preventDefault()
-            scrollToTop()
-          }}
-        >
-          <i className="bi bi-arrow-up-short"></i>
-        </a>
-      )}
-    </>
+    <button
+      type="button"
+      className="scroll-top"
+      aria-label="Scroll to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+    >
+      <i className="bi bi-arrow-up-short"></i>
+    </button>
   )
 }
 
