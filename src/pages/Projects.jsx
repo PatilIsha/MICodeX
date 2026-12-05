@@ -20,7 +20,7 @@ const Projects = () => {
       />
 
       <section className="mx-section">
-        <div className="mx-shell">
+        <div className="mx-shell mx-projects-wrap">
           <div className="mx-filters" data-rv>
             {PROJECT_FILTERS.map((f) => (
               <button
@@ -30,13 +30,17 @@ const Projects = () => {
                 onClick={() => setFilter(f)}
               >
                 {f}
+                <span className="mx-chip-count">
+                  {f === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === f).length}
+                </span>
               </button>
             ))}
           </div>
 
-          <div className="mx-grid-3">
-            {shown.map((project) => (
-              <ProjectCard project={project} key={project.title} />
+          {/* keyed by filter so the staggered entrance replays on every switch */}
+          <div className="mx-grid-3 mx-projects-grid" key={filter}>
+            {shown.map((project, i) => (
+              <ProjectCard project={project} key={project.title} index={i} />
             ))}
           </div>
 

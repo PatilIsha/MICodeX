@@ -4,13 +4,14 @@
   "description": "MICodeX - Software Development Company Website",
   "private": true,
   "dependencies": {
+    "aos": "^2.3.4",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.20.0",
     "swiper": "^11.0.5",
-    "aos": "^2.3.4",
-    "bootstrap": "^5.3.3",
-    "bootstrap-icons": "^1.11.2"
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",

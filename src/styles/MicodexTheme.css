@@ -73,6 +73,23 @@ body a:hover {
     radial-gradient(680px 520px at 55% 92%, rgba(240, 171, 252, .07), transparent 62%);
 }
 
+/* site-wide WebGL backdrop (src/three/scene.js) */
+.mx-bg3d {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.mx-bg3d.mx-bg3d-on {
+  opacity: 1;
+}
+
 /* --------------------------------------------------------------- keyframes */
 @keyframes mx-floaty {
   0%, 100% { transform: translateY(0); }
@@ -229,16 +246,17 @@ body a:hover {
   transform: translateX(5px);
 }
 
-/* scroll-reveal */
+/* scroll-reveal: blocks swing up out of the depth */
 [data-rv].mx-hidden {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity .75s ease, transform .75s cubic-bezier(.2, .7, .2, 1);
+  transform: perspective(1100px) translateY(54px) rotateX(18deg) scale(.95);
+  transform-origin: 50% 100%;
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
 }
 
 [data-rv].mx-shown {
   opacity: 1;
-  transform: translateY(0);
+  transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1);
 }
 
 /* ================================================================== GLASS */
@@ -292,8 +310,10 @@ body a:hover {
   z-index: 2;
 }
 
+/* --rx/--ry come from useSpotlight: the card leans toward the cursor */
 .mx-glass-hover:hover {
-  transform: translateY(-6px);
+  transform: perspective(1000px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .22s ease-out, border-color .45s, box-shadow .45s;
   border-color: rgba(159, 161, 255, .45);
   box-shadow: 0 32px 72px rgba(0, 0, 0, .55), 0 0 48px rgba(159, 161, 255, .16), var(--glass-inset);
 }
@@ -686,37 +706,54 @@ body a:hover {
 /* hero visual */
 .mx-hero-visual {
   position: relative;
+  perspective: 1300px;
   animation: mx-floaty 6s ease-in-out infinite;
 }
 
-.mx-orbit {
-  position: absolute;
-  inset: -44px;
-  border: 1px dashed rgba(159, 161, 255, .22);
-  border-radius: 50%;
-  animation: mx-orbit 32s linear infinite;
+/* a real 3D stage: the window is turned in space and follows the pointer
+   (--hx/--hy from Hero.jsx); the chips float in front of it at their own depth */
+.mx-stage3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc(-13deg + var(--hx, 0) * 9deg))
+    rotateX(calc(6deg - var(--hy, 0) * 7deg));
+  transition: transform .35s ease-out;
 }
 
-.mx-orbit i:nth-child(1) {
+.mx-chip3d {
   position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--ac);
-  box-shadow: 0 0 16px var(--ac);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border-radius: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--mx-text);
+  background: linear-gradient(155deg, rgba(40, 32, 84, .82), rgba(18, 14, 40, .82));
+  border: 1px solid rgba(159, 161, 255, .35);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, .55), 0 0 26px rgba(159, 161, 255, .2), var(--glass-inset);
+  animation: mx-chip-float 5s ease-in-out infinite;
 }
 
-.mx-orbit i:nth-child(2) {
-  position: absolute;
-  bottom: -6px;
-  left: 20%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--ac2);
-  box-shadow: 0 0 14px var(--ac2);
+.mx-chip3d i {
+  font-size: 16px;
+  color: var(--ac2);
+}
+
+.mx-chip3d-a { --z: 90px;  top: -24px;    left: -40px; }
+.mx-chip3d-b { --z: 130px; bottom: 96px;  right: -44px; animation-delay: -1.7s; }
+.mx-chip3d-c { --z: 70px;  bottom: -22px; left: 14%;    animation-delay: -3.3s; }
+
+.mx-chip3d-b i { color: #34d399; }
+.mx-chip3d-c i { color: var(--ac3); }
+
+@keyframes mx-chip-float {
+  0%, 100% { transform: translate3d(0, 0, var(--z, 80px)); }
+  50%      { transform: translate3d(0, -12px, var(--z, 80px)); }
 }
 
 .mx-window {
@@ -1034,36 +1071,208 @@ body a:hover {
   background: rgba(174, 226, 255, .07);
 }
 
+.mx-project-url i {
+  font-size: 9px;
+  margin-right: 5px;
+  color: #34d399;
+}
+
 .mx-project-shot {
   position: relative;
-  aspect-ratio: 2.12 / 1;
-  overflow: hidden;
-}
-
-.mx-project-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
   display: block;
-  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  /* lets the image measure the frame (100cqh) for the scroll-on-hover distance */
+  container-type: size;
+  background: #0a0716;
 }
 
-.mx-glass-hover:hover .mx-project-shot img {
-  transform: scale(1.06);
+/* Tall page capture: rests on the top of the site, then glides down the page
+   while the card is hovered. Short images simply fill the frame and stay put. */
+.mx-project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100cqh;
+  object-fit: cover;
+  object-position: top left;
+  transform: translateY(0);
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
 }
 
-/* vignette settles the shot into the card, then clears on hover */
+@media (hover: hover) {
+  .mx-project:hover .mx-project-shot img {
+    transform: translateY(min(0px, calc(100cqh - 100%)));
+    transition: transform 7s cubic-bezier(.35, .05, .3, 1);
+  }
+}
+
+/* soft vignette settles the shot into the card, clears while it scrolls */
 .mx-project-shot::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 4, 15, .18) 0%, transparent 40%, rgba(7, 4, 15, .55));
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 4, 15, .42));
   transition: opacity .5s ease;
 }
 
-.mx-glass-hover:hover .mx-project-shot::after {
-  opacity: .2;
+.mx-project:hover .mx-project-shot::after {
+  opacity: .35;
+}
+
+/* one glossy sweep across the screenshot as the pointer arrives */
+.mx-project-shot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+}
+
+.mx-project:hover .mx-project-shot::before {
+  animation: mx-shot-shine 1.1s ease-out;
+}
+
+@keyframes mx-shot-shine {
+  0%   { left: -60%; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { left: 125%; opacity: 0; }
+}
+
+/* "Visit Live Site" pill that rises from the bottom edge of the screenshot */
+.mx-project-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #07040f;
+  background: linear-gradient(135deg, var(--ac), var(--ac2));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5), 0 0 0 5px rgba(159, 161, 255, .18);
+  opacity: 0;
+  transform: translate(-50%, 16px) scale(.94);
+  transition: opacity .4s ease, transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.mx-project:hover .mx-project-cta,
+.mx-project-shot:focus-visible .mx-project-cta {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.mx-project-cta i {
+  transition: transform .3s ease;
+}
+
+.mx-project-shot:hover .mx-project-cta i {
+  transform: translate(2px, -2px);
+}
+
+/* running number, pushed to the far end of the meta row */
+.mx-project-num {
+  margin-left: auto;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .22);
+  transition: -webkit-text-stroke-color .4s ease;
+}
+
+.mx-glass-hover:hover .mx-project-num {
+  -webkit-text-stroke-color: var(--ac);
+}
+
+/* ---- hover: 3D tilt toward the cursor (--rx/--ry come from useSpotlight) ---- */
+.mx-project.mx-glass-hover:hover,
+.mx-project.mx-glass-hover[data-rv]:hover {
+  transform: perspective(1100px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .22s ease-out, border-color .45s, box-shadow .45s;
+}
+
+/* ---- hover: gradient light travelling around the card border ---- */
+@property --mx-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes mx-border-spin {
+  to { --mx-angle: 360deg; }
+}
+
+.mx-project.mx-glass-hover:hover {
+  border-color: transparent;
+  background:
+    var(--glass-bg) padding-box,
+    linear-gradient(#0f0b1e, #0f0b1e) padding-box,
+    conic-gradient(from var(--mx-angle), rgba(159, 161, 255, .15), var(--ac), var(--ac2), var(--ac3), rgba(159, 161, 255, .15) 70%) border-box;
+  animation: mx-border-spin 3.2s linear infinite;
+}
+
+/* ---- entrance: cards rise in one after another (replays on filter change) ---- */
+@keyframes mx-card-in {
+  from { opacity: 0; transform: translateY(36px) scale(.96); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+.mx-projects-grid > .mx-project {
+  animation: mx-card-in .75s cubic-bezier(.2, .7, .2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 85ms);
+}
+
+/* keep the finished entrance in the list so leaving the card does not replay it */
+.mx-projects-grid > .mx-project.mx-glass-hover:hover {
+  animation: mx-card-in .75s cubic-bezier(.2, .7, .2, 1) backwards, mx-border-spin 3.2s linear infinite;
+  animation-delay: calc(var(--i, 0) * 85ms), 0s;
+}
+
+/* slow aurora drifting behind the project grid */
+.mx-projects-wrap {
+  position: relative;
+}
+
+.mx-projects-wrap::before,
+.mx-projects-wrap::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(520px, 55%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: mx-floaty 11s ease-in-out infinite;
+}
+
+.mx-projects-wrap::before {
+  top: 6%;
+  left: 0;
+  background: rgba(159, 161, 255, .16);
+}
+
+.mx-projects-wrap::after {
+  bottom: 4%;
+  right: 0;
+  background: rgba(240, 171, 252, .11);
+  animation-delay: -5.5s;
 }
 
 .mx-project-body {
@@ -1220,8 +1429,22 @@ body a:hover {
 
 /* padding gives the cards room to lift on hover without being clipped */
 .mx-slider .swiper {
-  padding: 12px;
-  margin: -12px;
+  padding: 26px 12px 34px;
+  margin: -26px -12px -34px;
+}
+
+/* 3D coverflow: side cards fall back and dim, the centre one faces you */
+.mx-slider .swiper-slide {
+  transition: opacity .5s ease, filter .5s ease;
+  opacity: .5;
+  filter: saturate(.75);
+}
+
+.mx-slider .swiper-slide-active,
+.mx-slider .swiper-slide-prev,
+.mx-slider .swiper-slide-next {
+  opacity: 1;
+  filter: none;
 }
 
 .mx-slider .swiper-slide {
@@ -1260,6 +1483,27 @@ body a:hover {
 .mx-chip:hover {
   border-color: rgba(159, 161, 255, .5);
   color: #fff;
+}
+
+.mx-chip:active {
+  transform: scale(.95);
+}
+
+.mx-chip-count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  background: rgba(255, 255, 255, .1);
+  transition: background .25s;
+}
+
+.mx-chip-on .mx-chip-count {
+  background: rgba(7, 4, 15, .16);
 }
 
 .mx-chip.mx-chip-on {
@@ -1438,6 +1682,17 @@ body a:hover {
   overflow: hidden;
   text-align: center;
   border-bottom: 1px solid var(--mx-line);
+}
+
+/* empty box the WebGL crystal anchors to (see src/three/scene.js) */
+.mx-ph-orb {
+  position: absolute;
+  top: 54%;
+  right: max(3%, calc(50% - 600px));
+  width: 230px;
+  height: 230px;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .mx-ph-glow {
@@ -2155,8 +2410,11 @@ body a:hover {
   .mx-hero { min-height: auto; }
   .mx-hero h1 { font-size: 44px; }
   .mx-hero-copy { font-size: 16.5px; }
-  .mx-hero-visual { animation: none; max-width: 560px; }
-  .mx-orbit { display: none; }
+  .mx-hero-visual { animation: none; max-width: 560px; margin: 0 auto; }
+  .mx-stage3d { transform: rotateY(-7deg) rotateX(4deg); }
+  .mx-chip3d-a { left: -8px; }
+  .mx-chip3d-b { right: -8px; }
+  .mx-ph-orb { display: none; }
 
   .mx-section { padding: 78px 0; }
   .mx-heading { font-size: 33px; }
@@ -2241,7 +2499,7 @@ body a:hover {
 @media (prefers-reduced-motion: reduce) {
   .mx-hero-grid-bg,
   .mx-hero-visual,
-  .mx-orbit,
+  .mx-chip3d,
   .mx-blob-a,
   .mx-blob-b,
   .mx-badge-dot,
@@ -2256,4 +2514,26 @@ body a:hover {
   .mx-tag:hover,
   .mx-card-icon,
   .mx-glass-hover:hover .mx-card-icon { transform: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-projects-grid > .mx-project,
+  .mx-project.mx-glass-hover:hover,
+  .mx-project:hover .mx-project-shot::before,
+  .mx-projects-wrap::before,
+  .mx-projects-wrap::after { animation: none !important; }
+
+  .mx-project.mx-glass-hover:hover { transform: none; }
+  .mx-project:hover .mx-project-shot img { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .mx-chip3d { font-size: 12px; padding: 8px 12px; --z: 40px; }
+  .mx-chip3d-b { bottom: 78px; }
+  .mx-stage3d { transform: rotateY(-4deg) rotateX(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-stage3d { transform: none; }
+  .mx-bg3d { display: none; }
 }
