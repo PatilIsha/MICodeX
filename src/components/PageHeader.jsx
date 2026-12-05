@@ -5,6 +5,8 @@ const PageHeader = ({ eyebrow, title, highlight, lead, crumb }) => (
   <section className="mx-ph">
     <div className="mx-ph-glow"></div>
     <div className="mx-hero-grid-bg"></div>
+    {/* the WebGL crystal parks itself on this box */}
+    <div className="mx-ph-orb" data-orb aria-hidden="true"></div>
     <div className="mx-shell">
       {eyebrow && <div className="mx-eyebrow">{eyebrow}</div>}
       <h1>

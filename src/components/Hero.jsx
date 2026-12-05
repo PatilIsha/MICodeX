@@ -1,10 +1,53 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Counter from './Counter'
 import { STATS, WHATSAPP_URL } from '../data/site'
 
-const Hero = () => (
-  <header id="hero" className="mx-hero">
+const CHIPS = [
+  { cls: 'mx-chip3d-a', icon: 'bi-lightning-charge-fill', label: 'Fast Delivery' },
+  { cls: 'mx-chip3d-b', icon: 'bi-shield-check', label: 'Secure by Default' },
+  { cls: 'mx-chip3d-c', icon: 'bi-phone', label: 'Mobile First' }
+]
+
+const Hero = () => {
+  const heroRef = useRef(null)
+  const stageRef = useRef(null)
+
+  // the whole visual leans toward the pointer; --hx/--hy run from -1 to 1
+  useEffect(() => {
+    const hero = heroRef.current
+    const stage = stageRef.current
+    if (!hero || !stage || window.matchMedia('(hover: none)').matches) return
+
+    let frame = 0
+    let next = null
+    const apply = () => {
+      frame = 0
+      if (!next) return
+      stage.style.setProperty('--hx', next.x.toFixed(3))
+      stage.style.setProperty('--hy', next.y.toFixed(3))
+    }
+    const onMove = (e) => {
+      const r = hero.getBoundingClientRect()
+      next = { x: ((e.clientX - r.left) / r.width - 0.5) * 2, y: ((e.clientY - r.top) / r.height - 0.5) * 2 }
+      if (!frame) frame = requestAnimationFrame(apply)
+    }
+    const onLeave = () => {
+      next = { x: 0, y: 0 }
+      if (!frame) frame = requestAnimationFrame(apply)
+    }
+
+    hero.addEventListener('mousemove', onMove, { passive: true })
+    hero.addEventListener('mouseleave', onLeave)
+    return () => {
+      hero.removeEventListener('mousemove', onMove)
+      hero.removeEventListener('mouseleave', onLeave)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return (
+  <header id="hero" className="mx-hero" ref={heroRef}>
     <div className="mx-hero-grid-bg"></div>
     <div className="mx-blob-a"></div>
     <div className="mx-blob-b"></div>
@@ -42,12 +85,9 @@ const Hero = () => (
         </div>
       </div>
 
-      <div className="mx-hero-visual">
-        <div className="mx-orbit">
-          <i></i>
-          <i></i>
-        </div>
-
+      {/* [data-orb]: the WebGL crystal rises from behind this box */}
+      <div className="mx-hero-visual" data-orb="peek">
+        <div className="mx-stage3d" ref={stageRef}>
         <div className="mx-window">
           <div className="mx-window-bar">
             <span className="mx-dot mx-dot-r"></span>
@@ -92,9 +132,19 @@ const Hero = () => (
             </div>
           </div>
         </div>
+
+        {/* glass chips floating in front of the window, each at its own depth */}
+        {CHIPS.map((c) => (
+          <div className={`mx-chip3d ${c.cls}`} key={c.label}>
+            <i className={`bi ${c.icon}`}></i>
+            {c.label}
+          </div>
+        ))}
+        </div>
       </div>
     </div>
   </header>
-)
+  )
+}
 
 export default Hero

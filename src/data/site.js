@@ -101,7 +101,7 @@ export const PROJECTS = [
     description:
       'Complete brand package for a precision fasteners manufacturer — logo, catalogue, visiting card plus a website with filterable products and enquiry flow.',
     technologies: ['React', 'React Router', 'Vite'],
-    image: '/assets/img/harshil.jpg',
+    image: '/assets/img/harshil.webp',
     link: 'https://harshilenterprises.in/',
     external: true,
     deliverables: [
@@ -111,6 +111,30 @@ export const PROJECTS = [
     ]
   },
   {
+    title: 'Suryapunjah Grid Energy',
+    category: 'Website',
+    year: '2026',
+    domain: 'suryapunjahgridenergy.com',
+    description:
+      'Corporate website for an Ahmedabad solar EPC firm — ground-mounted plants and Balance of System from 0.1 MW to utility scale, with services, project showcase, directors and a quote flow.',
+    technologies: ['React', 'Tailwind CSS', 'Framer Motion'],
+    image: '/assets/img/suryapunjah.webp',
+    link: 'https://suryapunjahgridenergy.com/',
+    external: true
+  },
+  {
+    title: 'Rana Exports & Logistics',
+    category: 'Website',
+    year: '2026',
+    domain: 'ranaexports.in',
+    description:
+      'Premium brand site for a live livestock export and logistics network — an APEDA-compliant farm-to-port supply chain told through animated sections, data charts and a partner enquiry flow.',
+    technologies: ['React', 'Tailwind CSS', 'Framer Motion', 'Recharts'],
+    image: '/assets/img/rana.webp',
+    link: 'https://ranaexports.in/',
+    external: true
+  },
+  {
     title: 'Swami Green Energy',
     category: 'Website',
     year: '2025',
@@ -118,7 +142,7 @@ export const PROJECTS = [
     description:
       'Professional solar energy company website with comprehensive service information, project showcase and contact details.',
     technologies: ['React', 'TypeScript', 'Bootstrap'],
-    image: '/assets/img/swami.jpg',
+    image: '/assets/img/swami.webp',
     link: 'https://swamigreen.com/',
     external: true
   },
@@ -130,7 +154,7 @@ export const PROJECTS = [
     description:
       'Solar energy solutions site showcasing EHV lines & substations services with interactive navigation and rich project pages.',
     technologies: ['React', 'TypeScript', 'Bootstrap'],
-    image: '/assets/img/marconi.jpg',
+    image: '/assets/img/marconi.webp',
     link: 'https://marconirenewenergy.com/',
     external: true
   },
@@ -154,7 +178,7 @@ export const PROJECTS = [
     description:
       'Full e-commerce platform with REST API, CRUD operations, user profiles, product catalogue, payments and an admin panel.',
     technologies: ['Node.js', 'Express', 'MongoDB', 'Stripe'],
-    image: '/assets/img/emart.jpg',
+    image: '/assets/img/emart.webp',
     link: 'https://ishaemart.netlify.app/',
     external: true
   },
